@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import type { ChangeEvent } from "react";
-import supabase from "./supabase-client";
+import supabase from "./supabase-client.ts";
 
 interface Task {
     id: number;
@@ -90,7 +89,7 @@ function TaskManager() {
                     schema: "public",
                     table: "tasks"
                 },
-                (payload) => {
+                (payload: any) => {
                     const newTask = payload.new as Task;
                     setTasks(prev => [...prev, newTask]);
                 }
